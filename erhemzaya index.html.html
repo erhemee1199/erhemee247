@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Erhemzaya Profile</title>
+    <style>
+        :root {
+            --steam-blue: #1b2838;
+            --steam-dark: #171a21;
+            --steam-light-blue: #67c1f5;
+            --steam-text: #c6d4df;
+            --online-blue: #57cbde;
+        }
+
+        body {
+            background-color: var(--steam-blue);
+            background-image: linear-gradient(to bottom, #1b2838, #171a21);
+            color: var(--steam-text);
+            font-family: "Motiva Sans", Arial, Helvetica, sans-serif;
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* --- 1 болон 2-р шат: Нэвтрэх хэсэг --- */
+        #login-screen {
+            text-align: center;
+            background: rgba(0, 0, 0, 0.6);
+            padding: 50px;
+            border-radius: 10px;
+            border: 1px solid var(--steam-light-blue);
+            box-shadow: 0 0 20px rgba(103, 193, 245, 0.3);
+            transition: all 0.5s;
+        }
+
+        #login-screen h1 {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 20px;
+        }
+
+        .steam-btn {
+            background: linear-gradient(to right, #47bfff 5%, #1a44c2 95%);
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 2px;
+            text-transform: uppercase;
+        }
+
+        .steam-btn:hover {
+            background: linear-gradient(to right, #51ccff 5%, #2a55d3 95%);
+        }
+
+        #pass-input {
+            display: none; /* Эхлээд нууц үг хийх хэсэг харагдахгүй */
+            margin-top: 20px;
+        }
+
+        input[type="password"] {
+            background-color: #32353c;
+            border: 1px solid #000;
+            color: white;
+            padding: 10px;
+            width: 200px;
+            border-radius: 3px;
+            outline: none;
+        }
+
+        /* --- 3-р шат: Дэлгэрэнгүй танилцуулга --- */
+        #profile-screen {
+            display: none; /* Нууц үг хийх хүртэл нууц байна */
+            width: 950px;
+            height: 90vh;
+            overflow-y: auto;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        header {
+            background-color: var(--steam-dark);
+            width: 100%;
+            position: fixed;
+            top: 0;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 100;
+        }
+
+        .profile-container {
+            display: flex;
+            gap: 20px;
+            margin-top: 60px;
+        }
+
+        .main-col { flex: 2; }
+        .side-col { flex: 1; }
+
+        .avatar-box {
+            display: flex;
+            gap: 20px;
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 4px;
+        }
+
+        .avatar {
+            width: 164px;
+            height: 164px;
+            border: 2px solid var(--steam-light-blue);
+        }
+
+        .status { color: var(--online-blue); font-size: 14px; }
+
+        .summary-box {
+            background: rgba(0,0,0,0.4);
+            padding: 15px;
+            margin-top: 20px;
+            border-left: 4px solid var(--steam-light-blue);
+        }
+
+        .level-badge {
+            border: 1px solid #417b9c;
+            padding: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="login-screen">
+        <h1>Эрхэмзаяа танилцуулга хахаха</h1>
+        <button class="steam-btn" id="start-btn" onclick="showPassInput()">Надтай танилцах уу гөлөг минь</button>
+        
+        <div id="pass-input">
+            <input type="password" id="password" placeholder="**********">
+            <button class="steam-btn" style="padding: 10px 15px; font-size: 13px;" onclick="checkPass()">Орох</button>
+            <p id="error-msg" style="color: #ff4d4d; font-size: 12px; margin-top: 10px;"></p>
+        </div>
+    </div>
+
+    <div id="profile-screen">
+        
+        
+        <div class="profile-container">
+            <div class="main-col">
+                <div class="avatar-box">
+                    <img src="erhemee123.jpg" >
+                    <div>
+                        <h1 style="color: white; margin: 0;">Erhemzaya</h1>
+                        <div class="status">Online</div>
+                        <p style="font-size: 12px;">Huvsgul, Mongolia</p>
+                    </div>
+                </div>
+
+                <div class="summary-box">
+                    <h3 style="color: var(--steam-light-blue); margin-top: 0;">Дэлгэрэнгүй танилцуулга</h3>
+                    <p>Нууц үгийг зөв тайлж орж ирсэнд баяр хүргэе! Намайг Мэндбаярийн Эрэмзаяа гэдэг.</p>
+                    <p>Би өөрийнхөө ертөнцийг Steam загвараар дамжуулан харуулахыг хүслээ. Энд миний чадвар, сонирхол болон бусад мэдээллүүд байгаа.</p>
+                    <p> Архи:
+			Урт өдрийн наранд
+			Умдаан болохгүй умдааныг,
+			Ужиг холын замд
+			Хоол болохгүй идээг
+			Урьсан зочилсон айлууд
+			Уу! хэмээн барив.
+			Урьдын танил нөхөд
+			Угж мээм шиг шахав.
+
+			Шимэн шимэн суухад
+			Шимийн идээний дээж,
+			Шилэн шилэн уухад
+			Ширүүн хар архи.
+			Шижгэр залуу насны маань
+			Шийтгэл болон тохиосон,
+			Шилэн лонхонд бөглөөстэй
+			Шингэн биетэй чөтгөр.
+
+			Аагий нь хэлэх юм бол Гучин найман градус,
+			Аашийг нь хэлэх юм бол Гучин найман алдаа.
+			Андуухан хэлэх юм бол Гучин найман нас,
+			Ахиухан хэлэх юм бол Гучин найман үхэл!
+			Ууж эхлэх цагтаа би хамгийн цэцэн.
+			Улайж халах үедээ би хамгийн баян.
+			Унтаад сэрэх цагт мөнгө ч үгүй, нөхөд ч үгүй,
+			Ухаан бидэн хоёр бие биеэн олохгүй...</p>
+                </div>
+            </div>
+
+            <div class="side-col">
+                <div class="level-badge">
+                    <span style="font-size: 20px; color: white;">Нас</span>
+                    <div style="width: 35px; height: 35px; border: 2px solid #4e8ddb; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white;">18</div>
+                </div>
+                <div style="margin-top: 20px; font-size: 13px; line-height: 2;">
+                  
+                    <b>Games:</b> <span style="float: right;">52</span><br>
+                    <b>Friends:</b> <span style="float: right;">108</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // 1. Товчлуур дээр дарахад нууц үгийн талбар гарч ирэх
+        function showPassInput() {
+            document.getElementById('start-btn').style.display = 'none';
+            document.getElementById('pass-input').style.display = 'block';
+        }
+
+        // 2. Нууц үг шалгах функц
+        function checkPass() {
+            var pass = document.getElementById('password').value;
+            var correctPass = "20071019"; // <--- ЭНД НУУЦ ҮГЭЭ ӨӨРЧИЛЖ БОЛНО
+
+            if (pass === correctPass) {
+                // Хэрэв зөв бол нэвтрэх хэсгийг нууж, профайлыг гаргана
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('profile-screen').style.display = 'block';
+                document.body.style.overflow = 'auto'; // Скролл хийж болдог болгох
+                document.body.style.alignItems = 'flex-start'; // Дээшээ шахах
+            } else {
+                document.getElementById('error-msg').innerText = "Нууц үг буруу байна! Дахин оролдоно уу.";
+            }
+        }
+    </script>
+</body>
+</html>
